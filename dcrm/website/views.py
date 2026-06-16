@@ -55,3 +55,34 @@ def registro_usuario(request):
 def producto_list(request):
     productos = Producto.objects.all()
     return render(request, "website/producto_list.html", {"productos": productos})
+
+@login_required
+@role_required('admin', 'empleado')
+def producto_crear(request):
+    if request.method == "POST":
+        form = ProductoForm(request.POST)
+        if form.is_valid():
+            producto = form.save()
+            messages.success(request, f"Producto '{producto.nombre}' creado con éxito.")
+            return redirect('producto_list')
+        else:
+            messages.error(request, "Error al crear el producto.")
+    else:
+        form = ProductoForm()
+    return render(request, "website/producto_form.html", {"form": form, "titulo": "Crear Producto"})
+
+@login_required
+@role_required('admin', 'empleado')
+def producto_editar(request, pk):
+    producto = get_object_or_404(Producto, pk=pk)
+    if request.method == "POST":
+        form = ProductoForm(request.POST, instance=producto)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f"Producto '{producto.nombre}' actualizado.")
+            return redirect('producto_list')
+        else:
+            messages.error(request, "Error al actualizar el producto.")
+    else:
+        form = ProductoForm(instance=producto)
+    return render(request, "website/producto_form.html", {"form": form, "titulo": "Editar Producto"})
