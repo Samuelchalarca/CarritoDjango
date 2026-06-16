@@ -81,3 +81,5 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'website' / 'static',
 ]
+
+AUTH_USER_MODEL = 'website.Usuario'
