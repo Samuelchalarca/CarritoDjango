@@ -1,3 +1,1 @@
-import pymysql
-
-pymysql.install_as_MySQLdb()
+# Base de datos configurada como SQLite (ver settings.py)
