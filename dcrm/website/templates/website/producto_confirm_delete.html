@@ -1,0 +1,18 @@
+{% extends base_template %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card border-danger shadow-sm p-4 mt-5">
+      <h3 class="text-danger mb-4">¿Eliminar Producto?</h3>
+      <p>¿Estás seguro de que deseas eliminar permanentemente el producto <strong>{{ producto.nombre }}</strong> del inventario?</p>
+      <form method="POST" action="{% url 'producto_eliminar' producto.pk %}" data-spa>
+        {% csrf_token %}
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-danger flex-grow-1">Confirmar Eliminación</button>
+          <a href="{% url 'producto_list' %}" class="btn btn-secondary flex-grow-1" data-spa>Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
