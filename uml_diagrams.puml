@@ -1,0 +1,75 @@
+@startuml
+title Modelado C1 a C4 de la Arquitectura - Microproyecto Django CRM
+
+' --- C1: CONTEXTO ---
+package "C1: Contexto del Sistema" {
+  actor "Administrador" as admin
+  actor "Empleado" as empleado
+  actor "Cliente" as cliente
+  
+  rectangle "Sistema Django CRM" as crm_sys
+  
+  admin --> crm_sys : "CRUD total, roles y usuarios"
+  empleado --> crm_sys : "Lectura y edición de inventario"
+  cliente --> crm_sys : "Solo lectura de productos"
+}
+
+' --- C2: CONTENEDORES ---
+package "C2: Contenedores" {
+  rectangle "Cliente / Navegador Web (Vanilla JS SPA)" as browser
+  rectangle "Servidor Web Django" as django_server
+  database "Motor de BD (MySQL)" as mysql_db
+  
+  browser <--> django_server : "HTTPS / Peticiones asíncronas SPA"
+  django_server <--> mysql_db : "Django ORM"
+}
+
+' --- C3: COMPONENTES ---
+package "C3: Componentes de Django" {
+  component "Enrutador (urls.py)" as router
+  component "Controladores (views.py)" as views
+  component "Seguridad (decorators.py)" as security
+  component "Validaciones (forms.py)" as forms
+  component "Modelo de Datos (models.py)" as models
+  
+  router --> views : "Despacho de vistas"
+  views --> security : "Verificación de roles"
+  views --> forms : "Validación de inputs y Regex"
+  views --> models : "Consulta ORM"
+}
+
+' --- C4: MODELADO DE CLASES POO ---
+package "C4: Diagrama de Clases POO" {
+  class Usuario {
+    + String username
+    + String password
+    + String rol (Choices: admin, empleado, cliente)
+    + String telefono
+    + String email
+    + str()
+  }
+  
+  class Producto {
+    + String nombre
+    + String descripcion
+    + Decimal precio
+    + Integer stock
+    + String categoria
+    + DateTime fecha_creacion
+    + str()
+  }
+  
+  class UsuarioRegistroForm {
+    + clean_username()
+    + save()
+  }
+  
+  class ProductoForm {
+    + clean_nombre()
+  }
+  
+  UsuarioRegistroForm ..> Usuario : "Genera"
+  ProductoForm ..> Producto : "Valida"
+}
+
+@enduml
