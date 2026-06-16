@@ -1,6 +1,52 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_400
 from django.contrib.auth import authenticate, login, logout
-
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .models import Producto, Usuario
+from .forms import UsuarioRegistroForm, UsuarioLoginForm, ProductoForm
+from .decorators import role_required
 
 def home(request):
-    return render(request, "home.html",{})
+    return render(request, "website/home.html")
+
+def login_usuario(request):
+    if request.user.is_authenticated:
+        return redirect('producto_list')
+    
+    if request.method == "POST":
+        form = UsuarioLoginForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
+            user = authenticate(request, username=username, password=password)
+            if user is not None:
+                login(request, user)
+                messages.success(request, f"¡Bienvenido de nuevo, {user.username}!")
+                return redirect('producto_list')
+            else:
+                messages.error(request, "Usuario o contraseña incorrectos.")
+        else:
+            messages.error(request, "Datos de inicio de sesión no válidos.")
+    else:
+        form = UsuarioLoginForm()
+    
+    return render(request, "website/login.html", {"form": form})
+
+def logout_usuario(request):
+    logout(request)
+    messages.info(request, "Sesión cerrada correctamente.")
+    return redirect('home')
+
+def registro_usuario(request):
+    if request.method == "POST":
+        form = UsuarioRegistroForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            messages.success(request, f"Usuario {user.username} registrado con éxito.")
+            return redirect('login')
+        else:
+            messages.error(request, "Error en el registro. Verifique los datos.")
+    else:
+        form = UsuarioRegistroForm()
+    
+    return render(request, "website/registro.html", {"form": form})
