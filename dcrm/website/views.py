@@ -86,3 +86,14 @@ def producto_editar(request, pk):
     else:
         form = ProductoForm(instance=producto)
     return render(request, "website/producto_form.html", {"form": form, "titulo": "Editar Producto"})
+
+@login_required
+@role_required('admin')
+def producto_eliminar(request, pk):
+    producto = get_object_or_404(Producto, pk=pk)
+    if request.method == "POST":
+        nombre = producto.nombre
+        producto.delete()
+        messages.success(request, f"Producto '{nombre}' eliminado.")
+        return redirect('producto_list')
+    return render(request, "website/producto_confirm_delete.html", {"producto": producto})
