@@ -50,3 +50,8 @@ def registro_usuario(request):
         form = UsuarioRegistroForm()
     
     return render(request, "website/registro.html", {"form": form})
+
+@login_required
+def producto_list(request):
+    productos = Producto.objects.all()
+    return render(request, "website/producto_list.html", {"productos": productos})
