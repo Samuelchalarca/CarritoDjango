@@ -17,3 +17,24 @@ safe_text_validator = RegexValidator(
     regex=r'^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s,.-]*$',
     message="Evite usar caracteres especiales que puedan representar riesgos de seguridad."
 )
+
+class UsuarioRegistroForm(forms.ModelForm):
+    username = forms.CharField(validators=[username_validator], widget=forms.TextInput(attrs={'class': 'form-control'}))
+    password = forms.CharField(validators=[password_validator], widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+    telefono = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    rol = forms.ChoiceField(choices=Usuario.ROLES, widget=forms.Select(attrs={'class': 'form-control'}))
+
+    class Meta:
+        model = Usuario
+        fields = ['username', 'email', 'password', 'rol', 'telefono']
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.set_password(self.cleaned_data["password"])
+        if commit:
+            user.save()
+        return user
+
+class UsuarioLoginForm(forms.Form):
+    username = forms.CharField(validators=[username_validator], widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Usuario'}))
+    password = forms.CharField(validators=[password_validator], widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Contraseña'}))
