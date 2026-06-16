@@ -1,0 +1,18 @@
+{% extends base_template %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 border">
+  <div class="container-fluid py-5">
+    <h1 class="display-5 fw-bold text-primary">Sistema de Inventario Django CRM</h1>
+    <p class="col-md-8 fs-4">Bienvenido a nuestra plataforma. Aquí puedes gestionar tu inventario con control de acceso por roles (Administrador, Empleado, Cliente) y navegación SPA ultra fluida.</p>
+    <hr class="my-4">
+    {% if not request.user.is_authenticated %}
+      <p>Inicia sesión o regístrate para comenzar a interactuar con el sistema.</p>
+      <a class="btn btn-primary btn-lg" href="{% url 'login' %}" role="button" data-spa>Iniciar Sesión</a>
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'registro' %}" role="button" data-spa>Registrarse</a>
+    {% else %}
+      <p>Has iniciado sesión correctamente. Accede al inventario para gestionar los productos.</p>
+      <a class="btn btn-success btn-lg" href="{% url 'producto_list' %}" role="button" data-spa>Ver Inventario</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
