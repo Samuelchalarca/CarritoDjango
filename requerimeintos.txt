@@ -1,3 +1,5 @@
 Django>=5.0
 mysqlclient>=2.2.0
 mysql-connector-python>=8.0
+pymysql
+cryptography
