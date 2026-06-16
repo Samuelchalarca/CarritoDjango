@@ -38,3 +38,14 @@ class UsuarioRegistroForm(forms.ModelForm):
 class UsuarioLoginForm(forms.Form):
     username = forms.CharField(validators=[username_validator], widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Usuario'}))
     password = forms.CharField(validators=[password_validator], widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Contraseña'}))
+
+class ProductoForm(forms.ModelForm):
+    nombre = forms.CharField(validators=[safe_text_validator], widget=forms.TextInput(attrs={'class': 'form-control'}))
+    categoria = forms.CharField(validators=[safe_text_validator], widget=forms.TextInput(attrs={'class': 'form-control'}))
+    precio = forms.DecimalField(min_value=0.01, widget=forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01'}))
+    stock = forms.IntegerField(min_value=0, widget=forms.NumberInput(attrs={'class': 'form-control'}))
+    descripcion = forms.CharField(required=False, widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 3}))
+
+    class Meta:
+        model = Producto
+        fields = ['nombre', 'descripcion', 'precio', 'stock', 'categoria']
