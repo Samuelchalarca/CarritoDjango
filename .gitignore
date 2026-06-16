@@ -1,0 +1,23 @@
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+
+# Caché de Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Base de datos local (opcional, por si no quieres subir SQLite)
+*.sqlite3
+db.sqlite3
+
+# Logs de pip
+pip_log.txt
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
